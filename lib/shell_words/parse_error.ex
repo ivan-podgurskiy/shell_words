@@ -28,6 +28,11 @@ defmodule ShellWords.ParseError do
           message: String.t()
         }
 
+  @impl true
+  def exception(fields) do
+    new(Keyword.fetch!(fields, :reason), Keyword.fetch!(fields, :position))
+  end
+
   @doc false
   @spec new(reason(), non_neg_integer()) :: t()
   def new(reason, position) when is_integer(position) and position >= 0 do
